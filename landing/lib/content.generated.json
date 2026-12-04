@@ -1,0 +1,118 @@
+{
+  "site": {
+    "name": "Josué Abimael Pérez Bustamante",
+    "title": "Josué Abimael Pérez Bustamante | Portafolio",
+    "description": "Portafolio de Josué Abimael Pérez Bustamante.",
+    "whatsapp": "mailto:251228@ids.upchiapas.edu.mx",
+    "github": "#",
+    "footer": "© 2026 Josué Abimael Pérez Bustamante."
+  },
+  "nav": [
+    {
+      "label": "Sobre mí",
+      "href": "#sobre-mi"
+    },
+    {
+      "label": "Lenguajes",
+      "href": "#lenguajes"
+    },
+    {
+      "label": "Proyectos",
+      "href": "#proyectos"
+    },
+    {
+      "label": "Eventos",
+      "href": "#eventos"
+    },
+    {
+      "label": "Carrera",
+      "href": "#carrera"
+    }
+  ],
+  "hero": {
+    "greeting": "Hola, soy",
+    "titleLines": [
+      "Josué Abimael",
+      "Pérez Bustamante"
+    ],
+    "tagline": "Portafolio y blog",
+    "description": "Mi portafolio y blog. Pronto, más sobre mí.",
+    "cta": {
+      "label": "Ver tecnologías",
+      "href": "#lenguajes"
+    },
+    "logoAlt": "Logotipo de Josué Abimael Pérez Bustamante",
+    "photoAlt": "Fotografía de Josué Abimael Pérez Bustamante",
+    "photoUrl": "/img/josue.jpg"
+  },
+  "skillsSection": {
+    "eyebrow": "Stack",
+    "title": "Lenguajes y tecnologías"
+  },
+  "skills": [
+    {
+      "name": "Java",
+      "src": "/img/tech-java.png",
+      "w": 194,
+      "h": 360
+    },
+    {
+      "name": "Python",
+      "src": "/img/tech-python.png",
+      "w": 342,
+      "h": 360
+    },
+    {
+      "name": "C++",
+      "src": "/img/tech-cpp.png",
+      "w": 262,
+      "h": 296
+    },
+    {
+      "name": "C",
+      "src": "/img/tech-c.png",
+      "w": 326,
+      "h": 360
+    },
+    {
+      "name": "HTML",
+      "src": "/img/tech-html.png",
+      "w": 256,
+      "h": 360
+    },
+    {
+      "name": "CSS",
+      "src": "/img/tech-css.png",
+      "w": 256,
+      "h": 360
+    },
+    {
+      "name": "MySQL",
+      "src": "/img/tech-mysql.png",
+      "w": 360,
+      "h": 297
+    },
+    {
+      "name": "Figma",
+      "src": "/img/tech-figma.png",
+      "w": 360,
+      "h": 174
+    }
+  ],
+  "projectsSection": {
+    "eyebrow": "Trabajo",
+    "title": "Proyectos destacados"
+  },
+  "projects": [],
+  "eventsSection": {
+    "eyebrow": "Comunidad",
+    "title": "Eventos"
+  },
+  "events": [],
+  "certsSection": {
+    "eyebrow": "Trayectoria",
+    "title": "Carrera"
+  },
+  "certifications": [],
+  "customSections": []
+}

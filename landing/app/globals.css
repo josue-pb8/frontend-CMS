@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (one source of truth) ---------- */
+@theme {
+  /* Dark Minimalist: monocromo; la profundidad la marcan los bordes finos */
+  --color-background: #09090b;
+  --color-surface: #121214;
+  --color-surface-2: #18181b;
+  --color-field: #0c0c0e;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-glow: rgba(255, 255, 255, 0.15);
+  --color-text-primary: #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-faint: #71717a;
+  --color-accent: #f4f4f5;
+  --color-accent-strong: #ffffff;
+  --color-on-accent: #09090b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-enter: 800ms;
+  --dur-hover: 220ms;
+  --stagger: 80ms;
+
+  --radius-card: 24px;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --container: 1200px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background: var(--color-background);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+/* ---------- Type scale ---------- */
+.display-xl {
+  font-size: clamp(3rem, min(9vw, 15svh), 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.display-hero {
+  font-size: clamp(2.25rem, min(5.5vw, 11svh), 4.75rem); /* nombre completo */
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.display-l {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* ---------- Layout ---------- */
+.container-x {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.section-y { padding-block: clamp(4rem, 8vw, 6.5rem); }
+
+/* ---------- Reveal motion (progressive enhancement) ----------
+   Content is visible by default. Only when the inline script has set
+   html.js do elements start hidden, so nothing is lost without JS. */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease-out-expo),
+    transform var(--dur-enter) var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js .reveal.in { opacity: 1; transform: none; }
+
+.js .words .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.6em, 0);
+  transition:
+    opacity var(--dur-enter) var(--ease-out-expo),
+    transform var(--dur-enter) var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js .words.in .word { opacity: 1; transform: none; }
+
+/* Image zoom reveal */
+.js .img-reveal { clip-path: inset(0 0 12% 0 round var(--radius-card)); transition: clip-path 1100ms var(--ease-out-expo); }
+.js .img-reveal.in { clip-path: inset(0 0 0 0 round var(--radius-card)); }
+
+/* ---------- Hero load animation (CSS only: content is never left hidden) ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fall {
+  from { opacity: 0; transform: translate3d(0, -140px, 0) rotate(-540deg) scale(0.5); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-in { animation: rise 900ms var(--ease-out-expo) backwards; animation-delay: calc(var(--i, 0) * 90ms); }
+.hero-fall { animation: fall 1100ms var(--ease-out-expo) backwards; animation-delay: calc(var(--i, 0) * 140ms + 150ms); }
+
+/* Traveling card is live: the static copy inside each slot steps aside. */
+.card-on .slot-static { opacity: 0; }
+
+/* ---------- Tech marquee ---------- */
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ---------- Reduced motion: keep fades, drop movement & loops ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .js .words .word { transform: none; transition-property: opacity; }
+  .js .img-reveal { clip-path: none; }
+  .marquee-track { animation: none; }
+  .hero-in, .hero-fall { animation: none; }
+}
+
+/* ================= Liquid glass ================= */
+:root {
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035) 45%, rgba(255, 255, 255, 0.06));
+  --glass-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07) 45%, rgba(255, 255, 255, 0.11));
+  --glass-border: rgba(255, 255, 255, 0.13);
+  /* canto brillante arriba-izquierda y reflejo tenue abajo: da el grosor del cristal */
+  --glass-shine: inset 1px 1px 0 rgba(255, 255, 255, 0.22), inset -1px -1px 0 rgba(255, 255, 255, 0.07), inset 0 0 24px rgba(255, 255, 255, 0.025);
+  --glass-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+  --glass-blur: blur(22px) saturate(180%);
+}
+html { background: #09090b; }
+body { background: transparent; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 38rem at 18% 22%, rgba(120, 140, 255, 0.28), transparent 65%),
+    radial-gradient(34rem 34rem at 84% 18%, rgba(255, 255, 255, 0.14), transparent 62%),
+    radial-gradient(42rem 42rem at 70% 82%, rgba(80, 200, 220, 0.20), transparent 65%),
+    radial-gradient(30rem 30rem at 12% 88%, rgba(190, 130, 255, 0.18), transparent 62%);
+  animation: ambient 28s ease-in-out infinite alternate;
+}
+@keyframes ambient { to { transform: translate3d(3%, -3%, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.glass-bar {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(20, 20, 24, 0.45));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shine), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.glass { transition-property: opacity, transform, background, border-color; }
+.glass:hover { border-color: rgba(255, 255, 255, 0.26); }
+/* la tarjeta que gira no puede desenfocar (rompe el efecto 3D): imita el cristal con degradado */
+.glass-solid { background: linear-gradient(135deg, #34343d, #15151a 55%, #24242c); border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: var(--glass-shine); }
+.glass-button { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shine); }
+.glass-button:hover { background: var(--glass-strong); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass, .glass-bar { background: #17171a; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-bar { background: #17171a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body::before { display: none; }
+}
+
+/* texto con formato del editor */
+.rich > * + * { margin-top: 0.75rem; }
+.rich ul { list-style: disc; padding-left: 1.25rem; }
+.rich ol { list-style: decimal; padding-left: 1.25rem; }
+.rich a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+.rich mark { background: #f5e08a; color: #17171a; border-radius: 3px; }
